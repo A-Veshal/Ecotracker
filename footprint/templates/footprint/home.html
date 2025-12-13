@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoTrackr - Carbon Footprint Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'footprint/style.css' %}" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="mb-5 text-center">🌍 Calculate Your Carbon Footprint</h2>
+
+    <form method="POST" action="{% url 'result' %}" class="carbon-form">
+        {% csrf_token %}
+
+        <!-- Personal Info -->
+        <div class="card p-3 mb-4 section-card">
+            <h4 class="section-title">Personal Information</h4>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Sex</label>
+                    <select class="form-select" name="sex" required>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Diet Type</label>
+                    <select class="form-select" name="diet" required>
+                        <option value="vegan">Vegan</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="pescatarian">Pescatarian</option>
+                        <option value="omnivore">Mixed (Meat + Veg)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grocery & Electricity -->
+        <div class="card p-3 mb-4 section-card">
+            <h4 class="section-title">Monthly Consumption</h4>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Grocery Spending (INR)</label>
+                    <input type="number" class="form-control" name="grocery" min="0" value="0" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Electricity Usage (kWh/month)</label>
+                    <input type="number" class="form-control" name="electricity" min="0" value="0" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transport Table -->
+        <div class="card p-3 mb-4 section-card transport-section">
+            <h4 class="section-title">Weekly Transport</h4>
+            <table class="table table-bordered transport-table">
+                <thead class="table-light">
+                    <tr>
+                        <th>Transport Mode</th>
+                        <th>Distance (km/week)</th>
+                        <th>Vehicle Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Car</td>
+                        <td><input type="number" name="car" min="0" value="0"></td>
+                        <td>
+                            <select name="car_type">
+                                <option value="petrol">Petrol Car</option>
+                                <option value="diesel">Diesel Car</option>
+                                <option value="electric">Electric Car</option>
+                                <option value="hybrid">Hybrid Car</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Bike</td>
+                        <td><input type="number" name="bike" min="0" value="0"></td>
+                        <td>
+                            <select name="bike_type">
+                                <option value="petrol">Petrol Bike</option>
+                                <option value="electric">Electric Bike</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Walk</td>
+                        <td><input type="number" name="walk" min="0" value="0"></td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td>Public Transport</td>
+                        <td><input type="number" name="public" min="0" value="0"></td>
+                        <td>N/A</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Other Inputs -->
+        <div class="card p-3 mb-4 section-card">
+            <h4 class="section-title">Other Details</h4>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Flights per Year</label>
+                    <input type="number" class="form-control" name="flights" min="0" value="0">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Shower Duration (minutes/day)</label>
+                    <input type="number" class="form-control" name="shower" min="0" value="0">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Waste Bags per Week</label>
+                    <input type="number" class="form-control" name="waste_bag" min="0" value="0">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Screen Time (hours/day)</label>
+                    <input type="number" class="form-control" name="screen_time" min="0" value="0">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Heating Energy Source</label>
+                    <select class="form-select" name="heating">
+                        <option value="electricity">Electricity</option>
+                        <option value="natural_gas">Natural Gas</option>
+                        <option value="oil">Oil</option>
+                        <option value="wood">Wood</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Cooking Method</label>
+                    <select class="form-select" name="cooking">
+                        <option value="electricity">Electricity</option>
+                        <option value="gas">Gas</option>
+                        <option value="wood">Wood</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Energy Efficiency</label>
+                    <select class="form-select" name="energy_efficiency">
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Do you recycle?</label>
+                    <select class="form-select" name="recycling">
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success btn-lg px-5">Calculate</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
